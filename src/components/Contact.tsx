@@ -19,12 +19,41 @@ export default function Contact() {
   const [details, setDetails] = useState('');
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [whatsappFallback, setWhatsappFallback] = useState('');
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending || sent) return;
+    const endpoint = '/api/brain-quote';
+
     const message = `Olá Daniel! Meu nome é ${name || '[nome]'}. Tenho interesse em: ${service}.${details ? ` Detalhes: ${details}` : ''}`;
-    window.open(whatsappLink(message), '_blank');
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
+    const link = whatsappLink(message);
+    if (import.meta.env.VITE_BRAIN_INTAKE_ENABLED !== 'true') {
+      window.open(link, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    setSending(true);
+    setError('');
+    setWhatsappFallback('');
+    try {
+      const result = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contact_name: name.trim(), service, details: details.trim() }),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (!result.ok) throw new Error('Falha ao registrar orçamento');
+      setSent(true);
+      window.location.assign(link);
+    } catch {
+      setError('O registro automático não foi confirmado. Você ainda pode continuar pelo WhatsApp.');
+      setWhatsappFallback(link);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -109,6 +138,7 @@ export default function Contact() {
                 </label>
                 <input
                   id="name"
+                  maxLength={80}
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -142,6 +172,7 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="details"
+                  maxLength={1500}
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   rows={3}
@@ -152,6 +183,7 @@ export default function Contact() {
 
               <button
                 type="submit"
+                disabled={sending || sent}
                 className={`flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all ${
                   sent
                     ? 'bg-green-500 text-white'
@@ -166,13 +198,19 @@ export default function Contact() {
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    Enviar pelo WhatsApp
+                    {sending ? 'Registrando orçamento…' : 'Enviar pelo WhatsApp'}
                   </>
                 )}
               </button>
               <p className="text-center text-xs text-ink-500">
-                Você será redirecionado para o WhatsApp com a mensagem pronta.
+                {import.meta.env.VITE_BRAIN_INTAKE_ENABLED === 'true'
+                  ? 'Ao enviar, o nome, o serviço e os detalhes serão usados para acompanhar seu orçamento. O WhatsApp abrirá com a mensagem pronta.'
+                  : 'Você será redirecionado para o WhatsApp com a mensagem pronta.'}
               </p>
+              {error && <p role="alert" className="text-center text-xs text-ink-300">{error}</p>}
+              {whatsappFallback && (
+                <a className="block text-center text-sm underline" href={whatsappFallback}>Continuar pelo WhatsApp</a>
+              )}
             </form>
           </div>
         </div>
