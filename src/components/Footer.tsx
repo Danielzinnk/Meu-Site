@@ -15,7 +15,7 @@ export default function Footer() {
               />
             </a>
             <p className="mt-3 max-w-xs text-sm text-ink-400">
-              Sites, automação e cardápios digitais feitos sob medida para o seu negócio.
+              Sites, landing pages, NFC e vídeos animados para o seu negócio.
             </p>
           </div>
 

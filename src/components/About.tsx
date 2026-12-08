@@ -4,7 +4,7 @@ import { whatsappLink } from '@/lib/contact';
 const SKILLS = [
   'React', 'TypeScript', 'Next.js', 'Tailwind CSS',
   'Node.js', 'Supabase', 'PostgreSQL', 'Python',
-  'Automação', 'APIs REST', 'SEO', 'UI/UX',
+  'Landing Pages', 'Motion Design', 'SEO', 'UI/UX',
   'NFC', 'Cartões NFC', 'Placas NFC', 'Instagram',
 ];
 
@@ -38,14 +38,13 @@ export default function About() {
               Prazer, sou o Daniel
             </h2>
             <p className="mt-5 text-ink-300 leading-relaxed">
-              Trabalho criando sites, automações, cardápios digitais, cartões e placas
-              NFC de avaliação e Instagram. Tudo para ajudar empresas a venderem mais e
-              gastarem menos tempo com processos manuais. Cada projeto é feito sob
-              medida, pensado para o seu objetivo e com suporte de verdade.
+              Crio sites completos, landing pages, cartões e placas NFC e vídeos animados
+              com IA. Cada projeto é pensado para o seu negócio e para facilitar
+              o próximo passo do cliente, seja conhecer seus serviços ou pedir um orçamento.
             </p>
             <p className="mt-4 text-ink-300 leading-relaxed">
-              Se você precisa de uma presença online profissional ou quer automatizar
-              algo que toma seu tempo, me chama — vamos conversar.
+              Se você quer apresentar seu negócio na internet ou divulgar uma oferta,
+              me chama no WhatsApp.
             </p>
 
             <a

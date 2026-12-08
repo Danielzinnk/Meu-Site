@@ -1,4 +1,4 @@
-import { Globe, Bot, UtensilsCrossed, ShoppingCart, Smartphone, Zap, Nfc, Instagram, Video, ArrowRight } from 'lucide-react';
+import { Globe, UtensilsCrossed, ShoppingCart, Smartphone, Zap, Nfc, Instagram, Video, ArrowRight } from 'lucide-react';
 import { whatsappLink } from '@/lib/contact';
 
 const SERVICES = [
@@ -8,30 +8,6 @@ const SERVICES = [
     desc: 'Sites profissionais, rápidos e responsivos para apresentar seu negócio com a melhor impressão.',
     features: ['Design moderno', 'Otimizado para Google', 'Mobile-first'],
     message: 'Olá Daniel! Quero um site institucional para meu negócio.',
-    span: 'lg:col-span-2',
-  },
-  {
-    icon: Bot,
-    title: 'Automação',
-    desc: 'Automatize tarefas repetitivas e integre suas ferramentas para economizar tempo e dinheiro.',
-    features: ['Bots e fluxos', 'APIs e webhooks', 'Integração de sistemas'],
-    message: 'Olá Daniel! Tenho interesse em automação para meu negócio.',
-    span: '',
-  },
-  {
-    icon: UtensilsCrossed,
-    title: 'Cardápios Digitais',
-    desc: 'Cardápio digital interativo com QR Code. Seus clientes pedem direto pelo celular.',
-    features: ['QR Code na mesa', 'Pedidos pelo WhatsApp', 'Atualização fácil'],
-    message: 'Olá Daniel! Quero um cardápio digital para meu restaurante.',
-    span: '',
-  },
-  {
-    icon: ShoppingCart,
-    title: 'E-commerce',
-    desc: 'Loja virtual completa com carrinho, pagamentos e gestão de produtos.',
-    features: ['Carrinho de compras', 'Pagamento online', 'Gestão de pedidos'],
-    message: 'Olá Daniel! Quero criar uma loja virtual.',
     span: 'lg:col-span-2',
   },
   {
@@ -48,6 +24,14 @@ const SERVICES = [
     desc: 'Cartão inteligente com chip NFC que direciona seu cliente direto para a tela de avaliação no Google.',
     features: ['Toque para avaliar', 'Mais avaliações no Google', 'Reutilizável'],
     message: 'Olá Daniel! Quero um cartão NFC de avaliação para meu negócio.',
+    span: '',
+  },
+  {
+    icon: Video,
+    title: 'Vídeos Animados para Redes Sociais',
+    desc: 'Divulgue seu negócio com vídeos curtos para Reels, Stories e WhatsApp. Crio o roteiro e produzo animações com IA, com edição personalizada para a sua marca.',
+    features: ['Roteiro', 'Animação com IA', 'Edição personalizada'],
+    message: 'Olá Daniel! Gostaria de um orçamento para um vídeo animado para as redes sociais do meu negócio.',
     span: 'lg:col-span-2',
   },
   {
@@ -59,19 +43,27 @@ const SERVICES = [
     span: '',
   },
   {
+    icon: ShoppingCart,
+    title: 'E-commerce',
+    desc: 'Loja virtual completa com carrinho, pagamentos e gestão de produtos.',
+    features: ['Carrinho de compras', 'Pagamento online', 'Gestão de pedidos'],
+    message: 'Olá Daniel! Quero criar uma loja virtual.',
+    span: 'lg:col-span-2',
+  },
+  {
+    icon: UtensilsCrossed,
+    title: 'Cardápios Digitais',
+    desc: 'Cardápio digital interativo com QR Code. Seus clientes pedem direto pelo celular.',
+    features: ['QR Code na mesa', 'Pedidos pelo WhatsApp', 'Atualização fácil'],
+    message: 'Olá Daniel! Quero um cardápio digital para meu restaurante.',
+    span: '',
+  },
+  {
     icon: Zap,
     title: 'Otimização & SEO',
     desc: 'Melhore o desempenho e o posicionamento do seu site no Google.',
     features: ['Core Web Vitals', 'SEO técnico', 'Relatórios'],
     message: 'Olá Daniel! Quero otimizar meu site e melhorar no Google.',
-    span: '',
-  },
-  {
-    icon: Video,
-    title: 'Vídeos Animados para Redes Sociais',
-    desc: 'Divulgue seu negócio com vídeos curtos para Reels, Stories e WhatsApp. Crio o roteiro e produzo animações com IA, com edição personalizada para a sua marca.',
-    features: ['Roteiro', 'Animação com IA', 'Edição personalizada'],
-    message: 'Olá Daniel! Gostaria de um orçamento para um vídeo animado para as redes sociais do meu negócio.',
     span: 'lg:col-span-2',
   },
 ];

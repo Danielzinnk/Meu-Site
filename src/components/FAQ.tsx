@@ -32,8 +32,8 @@ const FAQ_ITEMS = [
     answer: 'Claro! Você pode alterar textos, imagens e informações. Se precisar de mudanças estruturais, posso ajudar com manutenção ou te dar treinamento.',
   },
   {
-    question: 'Você integra com outros sistemas?',
-    answer: 'Sim, integro com WhatsApp, Instagram, sistemas de pagamento (Pix, cartão), CRMs, e-mail marketing e muito mais. Tudo de acordo com sua necessidade.',
+    question: 'Meu site pode ter um botão de WhatsApp?',
+    answer: 'Sim. Posso colocar um botão que abre uma conversa no seu WhatsApp, com uma mensagem inicial pronta para o cliente enviar.',
   },
 ];
 

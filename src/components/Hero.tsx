@@ -5,8 +5,8 @@ const TERMINAL_LINES = [
   { text: 'const daniel = {', color: 'text-ink-500' },
   { text: '  nome: "Daniel Dev",', color: 'text-ink-300' },
   { text: '  cargo: "Desenvolvedor",', color: 'text-ink-300' },
-  { text: '  skills: ["sites", "automação",', color: 'text-ink-300' },
-  { text: '    "cardápios", "NFC", "placas"],', color: 'text-ink-300' },
+  { text: '  skills: ["sites", "landing pages",', color: 'text-ink-300' },
+  { text: '    "NFC", "vídeos com IA"],', color: 'text-ink-300' },
   { text: '  whatsapp: "(61) 98119-9161",', color: 'text-green-400' },
   { text: '  disponivel: true,', color: 'text-accent-400' },
   { text: '}', color: 'text-ink-500' },
@@ -40,8 +40,8 @@ export default function Hero() {
             </h1>
 
             <p className="animate-fade-up mt-5 max-w-lg text-base leading-relaxed text-ink-400 sm:text-lg" style={{ animationDelay: '0.2s' }}>
-              Sites, automações, cardápios digitais, cartões e placas NFC de
-              avaliação e Instagram. Tudo sob medida — sem enrolação, só resultado.
+              Crio sites completos e landing pages para negócios locais, além de cartões NFC
+              e vídeos animados para redes sociais.
             </p>
 
             <div className="animate-fade-up mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.3s' }}>

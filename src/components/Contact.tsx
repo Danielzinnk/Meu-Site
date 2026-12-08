@@ -4,12 +4,12 @@ import { whatsappLink, WHATSAPP_DISPLAY, EMAIL, INSTAGRAM, GITHUB } from '@/lib/
 
 const SERVICE_OPTIONS = [
   'Site institucional',
-  'Automação',
   'Cardápio digital',
   'E-commerce',
   'Landing page',
   'Cartão NFC de avaliação',
   'Placa NFC personalizada',
+  'Vídeo animado para redes sociais',
   'Outro',
 ];
 

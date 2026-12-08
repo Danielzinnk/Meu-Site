@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Sistema NFC de avaliação',
     description:
       'Sistema de cartões e placas NFC para avaliação de atendimento. Cliente toca o cartão/placa e envia avaliação automática pelo WhatsApp. Dashboard completo com métricas e feedback em tempo real.',
-    category: 'NFC & Automação',
+    category: 'Cartões e placas NFC',
     tech: ['NFC', 'WhatsApp API', 'React', 'Supabase'],
     demoUrl: undefined,
     images: [
