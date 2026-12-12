@@ -3,7 +3,7 @@ import { Brain, Mail, Lock, ArrowLeft, AlertCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 export default function AdminLogin() {
-  const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('login');
+  const [mode, setMode] = useState<'login' | 'reset'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -20,11 +20,6 @@ export default function AdminLogin() {
       if (mode === 'login') {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-      } else if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({ email, password });
-        if (error) throw error;
-        setSuccess('Conta criada com sucesso! Faça login.');
-        setMode('login');
       } else if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email);
         if (error) throw error;
@@ -67,13 +62,11 @@ export default function AdminLogin() {
 
           <div className="p-6">
             <h1 className="font-display text-xl font-bold text-white">
-              {mode === 'login' ? 'Entrar' : mode === 'signup' ? 'Criar conta' : 'Recuperar senha'}
+              {mode === 'login' ? 'Entrar' : 'Recuperar senha'}
             </h1>
             <p className="mt-1 text-sm text-ink-400">
               {mode === 'login'
                 ? 'Acesse para gerenciar seus projetos.'
-                : mode === 'signup'
-                ? 'Crie sua conta de administrador (apenas na primeira vez).'
                 : 'Digite seu e-mail para receber link de recuperação.'}
             </p>
 
@@ -130,7 +123,7 @@ export default function AdminLogin() {
                 disabled={loading}
                 className="mt-2 inline-flex items-center justify-center rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-400 disabled:opacity-50"
               >
-                {loading ? 'Aguarde...' : mode === 'login' ? 'Entrar' : mode === 'signup' ? 'Criar conta' : 'Enviar e-mail'}
+                {loading ? 'Aguarde...' : mode === 'login' ? 'Entrar' : 'Enviar e-mail'}
               </button>
             </form>
 
@@ -147,30 +140,7 @@ export default function AdminLogin() {
                   >
                     Esqueceu a senha? Recuperar
                   </button>
-                  <button
-                    onClick={() => {
-                      setMode('signup');
-                      setError('');
-                      setSuccess('');
-                    }}
-                    className="w-full text-center text-xs text-ink-400 transition-colors hover:text-white"
-                  >
-                    Primeira vez? Criar conta de administrador
-                  </button>
                 </>
-              )}
-
-              {mode === 'signup' && (
-                <button
-                  onClick={() => {
-                    setMode('login');
-                    setError('');
-                    setSuccess('');
-                  }}
-                  className="w-full text-center text-xs text-ink-400 transition-colors hover:text-white"
-                >
-                  Já tem conta? Fazer login
-                </button>
               )}
 
               {mode === 'reset' && (
