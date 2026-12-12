@@ -23,6 +23,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      if (
+        (location.hostname === 'www.danietech-dev.com.br' || location.hostname === 'danietech-dev.com.br') &&
+        location.pathname === '/'
+      ) {
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.va('beforeSend', function (event) {
+          const url = new URL(event.url);
+          if (url.pathname !== '/') return null;
+          url.search = '';
+          url.hash = '';
+          return { ...event, url: url.toString() };
+        });
+        const analytics = document.createElement('script');
+        analytics.src = '/_vercel/insights/script.js';
+        analytics.defer = true;
+        document.head.appendChild(analytics);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
